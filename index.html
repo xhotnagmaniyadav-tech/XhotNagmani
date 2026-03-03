@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nagmani Yadav | Web Developer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+transition:0.3s;
+}
+
+body{
+background: linear-gradient(135deg,#1e3c72,#2a5298,#ff512f,#dd2476);
+background-size:400% 400%;
+animation:gradient 12s ease infinite;
+color:white;
+text-align:center;
+}
+
+@keyframes gradient{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.dark{
+background:#111;
+color:#eee;
+}
+
+header{
+padding:30px;
+}
+
+header h1{
+font-size:28px;
+font-weight:700;
+}
+
+.toggle{
+position:fixed;
+top:15px;
+right:15px;
+padding:8px 15px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+padding:20px;
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(15px);
+border-radius:20px;
+padding:25px;
+margin:20px;
+width:90%;
+max-width:400px;
+box-shadow:0 0 25px rgba(0,0,0,0.4);
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 40px rgba(255,255,255,0.6);
+}
+
+h2{
+margin-bottom:15px;
+}
+
+button{
+padding:10px 18px;
+margin:6px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-size:14px;
+font-weight:bold;
+color:white;
+}
+
+.whatsapp{background:#25D366;}
+.call{background:#ff9800;}
+.gmail{background:#ea4335;}
+.send{background:#00c6ff;}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:10px;
+border:none;
+}
+
+.skill{
+text-align:left;
+margin:10px 0;
+}
+
+.bar{
+background:#ccc;
+border-radius:20px;
+overflow:hidden;
+}
+
+.fill{
+height:10px;
+background:#00ffcc;
+width:0;
+animation:load 2s forwards;
+}
+
+@keyframes load{
+to{width:90%;}
+}
+
+footer{
+margin-top:30px;
+padding:15px;
+background:rgba(0,0,0,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<button class="toggle" onclick="toggleMode()">🌙 Mode</button>
+
+<header>
+<h1>🚀 Welcome to Nagmani Yadav Portfolio</h1>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>About Me</h2>
+<p>🎓 12th Pass | ADCA+ Completed</p>
+<p>💻 Web Developer</p>
+<p>📧 xhotnagmaniyadav@gmail.com</p>
+<p>📱 9204909834</p>
+
+<button class="whatsapp" onclick="window.open('https://wa.me/919204909834')">WhatsApp</button>
+<button class="call" onclick="window.location.href='tel:9204909834'">Call</button>
+<button class="gmail" onclick="window.location.href='mailto:xhotnagmaniyadav@gmail.com'">Gmail</button>
+</div>
+
+<div class="card">
+<h2>My Skills</h2>
+
+<div class="skill">HTML
+<div class="bar"><div class="fill" style="width:95%"></div></div>
+</div>
+
+<div class="skill">CSS
+<div class="bar"><div class="fill" style="width:90%"></div></div>
+</div>
+
+<div class="skill">JavaScript
+<div class="bar"><div class="fill" style="width:75%"></div></div>
+</div>
+
+</div>
+
+<div class="card">
+<h2>📨 Contact Me</h2>
+<input type="text" id="name" placeholder="Your Name">
+<input type="email" id="email" placeholder="Your Email">
+<textarea id="message" placeholder="Your Message"></textarea>
+<button class="send" onclick="sendMessage()">Send Message</button>
+</div>
+
+<div class="card">
+<h2>👀 Visitor Counter</h2>
+<p id="visitor"></p>
+</div>
+
+</div>
+
+<footer>
+© 2026 Nagmani Yadav | All Rights Reserved
+</footer>
+
+<script>
+
+function toggleMode(){
+document.body.classList.toggle("dark");
+}
+
+function sendMessage(){
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+let message=document.getElementById("message").value;
+
+window.location.href=
+"mailto:xhotnagmaniyadav@gmail.com?subject=Website Contact from "+name+
+"&body=Name: "+name+"%0AEmail: "+email+"%0AMessage: "+message;
+}
+
+let count=localStorage.getItem("visits");
+if(!count){count=0;}
+count++;
+localStorage.setItem("visits",count);
+document.getElementById("visitor").innerText="Total Visits: "+count;
+
+</script>
+
+</body>
+</html>
